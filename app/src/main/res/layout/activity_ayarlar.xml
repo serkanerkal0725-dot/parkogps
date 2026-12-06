@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0F1A">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ayarlar"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#F4F6FB"
+            android:paddingBottom="12dp" />
+
+        <!-- Bildirim / titreşim / ses -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="18dp"
+            app:cardBackgroundColor="#CC141A26"
+            app:strokeColor="#4D00E5FF"
+            app:strokeWidth="1dp"
+            app:cardElevation="1dp"
+            android:layout_marginBottom="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Bildirimler"
+                    android:textStyle="bold"
+                    android:textColor="#F4F6FB"
+                    android:paddingBottom="6dp" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/bildirim_sesi_switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Bildirim Sesi" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Park, istasyon ve alarm bildirimlerinde ses çalınsın mı?"
+                    android:textColor="#9FB3C8"
+                    android:textSize="12sp"
+                    android:paddingBottom="8dp" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/titresim_switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Titreşim" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Bildirimlerde ve uyarılarda telefon titreşsin mi?"
+                    android:textColor="#9FB3C8"
+                    android:textSize="12sp"
+                    android:paddingBottom="8dp" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/sesli_uyari_switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Sesli Uyarı (fotoğraf atlanınca)" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Park ederken fotoğraf eklemeden kaydetmeye çalışırsan kısa bir sesli uyarı çalar."
+                    android:textColor="#9FB3C8"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- İstasyon mesafesi -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="18dp"
+            app:cardBackgroundColor="#CC141A26"
+            app:strokeColor="#4D00E5FF"
+            app:strokeWidth="1dp"
+            app:cardElevation="1dp"
+            android:layout_marginBottom="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/istasyon_mesafesi_yazisi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="İstasyon Bildirim Mesafesi: 3000 m"
+                    android:textStyle="bold"
+                    android:textColor="#F4F6FB"
+                    android:paddingBottom="4dp" />
+                <SeekBar
+                    android:id="@+id/istasyon_mesafesi_seekbar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="19"
+                    android:progress="2" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Rotandaki benzin/şarj istasyonları bu mesafenin içine girince bildirim alırsın."
+                    android:textColor="#9FB3C8"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/durma_bekleme_yazisi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Durma Bekleme Süresi: 2 dakika"
+                    android:textStyle="bold"
+                    android:textColor="#F4F6FB"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="4dp" />
+                <SeekBar
+                    android:id="@+id/durma_bekleme_seekbar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="14"
+                    android:progress="1" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Araç durduktan sonra 'park ettiniz mi?' bildirimi gelmeden önce bu kadar süre beklenir (trafikte/kırmızı ışıkta yanlış alarmı önlemek için)."
+                    android:textColor="#9FB3C8"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Acil durum (SOS) kişisi -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="18dp"
+            app:cardBackgroundColor="#CC2A1620"
+            app:strokeColor="#4D00E5FF"
+            app:strokeWidth="1dp"
+            app:cardElevation="1dp"
+            android:layout_marginBottom="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🆘 Acil Durum (SOS) Kişisi"
+                    android:textStyle="bold"
+                    android:textColor="#F4F6FB"
+                    android:paddingBottom="4dp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Ana ekrandaki SOS butonuna bastığında, konumunu içeren bir SMS bu numaraya gönderilir."
+                    android:textColor="#9FB3C8"
+                    android:textSize="12sp"
+                    android:paddingBottom="8dp" />
+
+                <EditText
+                    android:id="@+id/acil_durum_telefonu_girisi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Örn: 05XXXXXXXXX"
+                    android:inputType="phone"
+                    android:background="@android:drawable/edit_text" />
+
+                <Button
+                    android:id="@+id/acil_durum_telefonu_kaydet_butonu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Kaydet"
+                    android:textAllCaps="false"
+                    android:backgroundTint="#E26A6A"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Favorilerim -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="18dp"
+            app:cardBackgroundColor="#CC14212E"
+            app:strokeColor="#4D00E5FF"
+            app:strokeWidth="1dp"
+            app:cardElevation="1dp"
+            android:layout_marginBottom="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Favorilerim (Park Yerleri)"
+                    android:textStyle="bold"
+                    android:textColor="#F4F6FB"
+                    android:paddingBottom="6dp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/favori_listesi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="4dp" />
+
+                <Button
+                    android:id="@+id/favori_ekle_butonu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="⭐ Son Park Yerini Favorilere Ekle"
+                    android:textAllCaps="false"
+                    android:backgroundTint="#7C4DFF"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Hakkında / Gizlilik / Veri -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="18dp"
+            app:cardBackgroundColor="#CC141A26"
+            app:strokeColor="#4D00E5FF"
+            app:strokeWidth="1dp"
+            app:cardElevation="1dp"
+            android:layout_marginBottom="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Hakkında"
+                    android:textStyle="bold"
+                    android:textColor="#F4F6FB"
+                    android:paddingBottom="4dp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Otopark ve Yol Arkadaşım • Sürüm 1.0"
+                    android:textColor="#9FB3C8"
+                    android:textSize="12sp"
+                    android:paddingBottom="10dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Gizlilik Notu"
+                    android:textStyle="bold"
+                    android:textColor="#F4F6FB"
+                    android:paddingBottom="4dp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Araçların, park kayıtların ve favorilerin yalnızca bu cihazda saklanır. Tek istisna: bir park yerinden ayrıldığında, 'yakındaki boşalan yerler' özelliği için o konum, hiçbir isim/kimlik olmadan ve birkaç dakika içinde silinecek şekilde, diğer kullanıcılarla anonim olarak paylaşılır."
+                    android:textColor="#9FB3C8"
+                    android:textSize="12sp"
+                    android:paddingBottom="10dp" />
+
+                <Button
+                    android:id="@+id/veri_temizle_butonu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Tüm Verileri Temizle"
+                    android:textAllCaps="false"
+                    android:backgroundTint="#E26A6A"
+                    android:textColor="#FFFFFF" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+    </ScrollView>
+</FrameLayout>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Park Yeri Detayı"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:textColor="#2B3445"
+        android:paddingBottom="10dp" />
+
+    <EditText
+        android:id="@+id/not_girisi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Not (örn: B katı, 42 numara)"
+        android:background="@android:drawable/edit_text" />
+
+    <ImageView
+        android:id="@+id/dialog_foto_onizleme"
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:layout_marginTop="10dp"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/foto_cek_butonu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📷 Fotoğraf Çek"
+        android:textAllCaps="false"
+        android:backgroundTint="#7C4DFF"
+        android:textColor="#FFFFFF"
+        android:layout_marginTop="10dp" />
+
+    <LinearLayout
+        android:id="@+id/foto_uyari_kutusu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="#FFF4E5"
+        android:padding="10dp"
+        android:layout_marginTop="8dp"
+        android:visibility="gone">
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@android:drawable/ic_dialog_alert"
+            android:layout_marginEnd="8dp" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Fotoğraf çekmeden kaydedemezsiniz! Park yerinizi hatırlamak için zorunludur."
+            android:textColor="#8A5A00"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <com.google.android.material.switchmaterial.SwitchMaterial
+        android:id="@+id/ucretli_switch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ücretli otopark"
+        android:layout_marginTop="12dp" />
+
+    <EditText
+        android:id="@+id/sure_girisi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Süre (dakika), örn: 60"
+        android:inputType="number"
+        android:background="@android:drawable/edit_text"
+        android:visibility="gone"
+        android:layout_marginTop="6dp" />
+
+    <Button
+        android:id="@+id/kaydet_butonu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Kaydet"
+        android:textAllCaps="false"
+        android:backgroundTint="#00D98B"
+        android:textColor="#FFFFFF"
+        android:layout_marginTop="14dp" />
+
+</LinearLayout>

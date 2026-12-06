@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0F1A">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:paddingBottom="96dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="12dp">
+            <TextView
+                android:id="@+id/ana_baslik_yazisi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Otopark ve Yol Arkadaşım"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.03"
+                android:textColor="#00E5FF" />
+            <TextView
+                android:id="@+id/hareket_ikonu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🚗"
+                android:textSize="24sp"
+                android:visibility="gone" />
+            <ImageButton
+                android:id="@+id/ayarlar_butonu"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="6dp"
+                android:background="@android:color/transparent"
+                android:src="@android:drawable/ic_menu_manage"
+                android:tint="#F4F6FB"
+                android:contentDescription="Ayarlar" />
+        </LinearLayout>
+
+        <!-- Araç seçici -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/arac_sec_karti"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="18dp"
+            app:cardBackgroundColor="#CC141A26"
+            app:strokeColor="#4D00E5FF"
+            app:strokeWidth="1dp"
+            app:cardElevation="1dp"
+            android:layout_marginBottom="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="14dp"
+                android:gravity="center_vertical">
+                <Spinner
+                    android:id="@+id/arac_secici"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+                <Button
+                    android:id="@+id/araclarim_butonu"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🚗 Araçlarım"
+                    android:textAllCaps="false"
+                    android:backgroundTint="#7C4DFF"
+                    android:textColor="#FFFFFF" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Park Et butonu (artık geniş kutu değil, daha kompakt) - arkasında yavaşça parlayan/büyüyen nabız halkası var -->
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="12dp">
+            <View
+                android:id="@+id/park_et_parlama"
+                android:layout_width="180dp"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:background="@drawable/parlama_halkasi" />
+            <Button
+                android:id="@+id/park_et_butonu"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_gravity="center"
+                android:minWidth="160dp"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:text="📍 Park Et"
+                android:textSize="15sp"
+                android:textAllCaps="false"
+                android:backgroundTint="#00D98B"
+                android:textColor="#FFFFFF" />
+        </FrameLayout>
+
+        <!-- Son park kartı -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/son_park_karti"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="18dp"
+            app:cardBackgroundColor="#CC1E1B3D"
+            app:strokeColor="#4D00E5FF"
+            app:strokeWidth="1dp"
+            app:cardElevation="1dp"
+            android:layout_marginBottom="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Son Park Yeri"
+                    android:textStyle="bold"
+                    android:textColor="#F4F6FB"
+                    android:paddingBottom="6dp" />
+
+                <TextView
+                    android:id="@+id/son_park_bilgisi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Henüz park kaydı yok"
+                    android:textColor="#C7D1E0" />
+
+                <ImageView
+                    android:id="@+id/son_park_foto"
+                    android:layout_width="match_parent"
+                    android:layout_height="140dp"
+                    android:layout_marginTop="8dp"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+                    <Button
+                        android:id="@+id/yol_tarifi_butonu"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Yol Tarifi Al"
+                        android:textAllCaps="false"
+                        android:backgroundTint="#7C4DFF"
+                        android:textColor="#FFFFFF"
+                        android:layout_marginEnd="6dp" />
+                    <Button
+                        android:id="@+id/park_duzenle_butonu"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Düzenle"
+                        android:textAllCaps="false"
+                        android:backgroundTint="#9CA7B8"
+                        android:textColor="#FFFFFF" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Son yolculuk kartı -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/son_yolculuk_karti"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="18dp"
+            app:cardBackgroundColor="#CC12241F"
+            app:strokeColor="#4D00E5FF"
+            app:strokeWidth="1dp"
+            app:cardElevation="1dp"
+            android:layout_marginBottom="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Son Yolculuk"
+                    android:textStyle="bold"
+                    android:textColor="#F4F6FB"
+                    android:paddingBottom="6dp" />
+                <TextView
+                    android:id="@+id/son_yolculuk_bilgisi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Henüz yolculuk kaydı yok"
+                    android:textColor="#C7D1E0" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Otomatik algılama ayarları -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/otomatik_algilama_karti"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="18dp"
+            app:cardBackgroundColor="#CC141A26"
+            app:strokeColor="#4D00E5FF"
+            app:strokeWidth="1dp"
+            app:cardElevation="1dp"
+            android:layout_marginBottom="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Otomatik Algılama"
+                    android:textStyle="bold"
+                    android:textColor="#F4F6FB"
+                    android:paddingBottom="6dp" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/otomatik_algilama_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Takibi Başlat" />
+
+                <Button
+                    android:id="@+id/bluetooth_sec_butonu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Aracımın Bluetooth'unu Seç"
+                    android:textSize="12sp"
+                    android:textAllCaps="false"
+                    android:backgroundTint="#7C4DFF"
+                    android:textColor="#FFFFFF"
+                    android:drawableStart="@android:drawable/stat_sys_data_bluetooth"
+                    android:drawablePadding="4dp"
+                    android:layout_marginTop="8dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="4dp">
+                    <TextView
+                        android:id="@+id/secili_bluetooth_yazisi"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Seçili cihaz yok"
+                        android:textColor="#9FB3C8"
+                        android:textSize="12sp" />
+                    <TextView
+                        android:id="@+id/bluetooth_secimi_kaldir_butonu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Seçimi Kaldır"
+                        android:textColor="#E26A6A"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:padding="4dp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <Button
+            android:id="@+id/yakin_yerler_butonu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📡 Yakında Boşalan Yer Var Mı?"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:backgroundTint="#00E5FF"
+            android:textColor="#0B0F1A"
+            android:layout_marginBottom="10dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/gecmis_butonu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Park Geçmişi"
+                android:textSize="12sp"
+                android:textAllCaps="false"
+                android:backgroundTint="#9CA7B8"
+                android:textColor="#FFFFFF"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/yolculuk_gecmisi_butonu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="🧭 Yolculuk"
+                android:textSize="12sp"
+                android:textAllCaps="false"
+                android:backgroundTint="#9CA7B8"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+    </LinearLayout>
+    </ScrollView>
+
+    <!-- Fener aç/kapat: sol elle rahat erişilebilecek şekilde sol altta yüzen buton -->
+    <Button
+        android:id="@+id/fener_butonu"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="20dp"
+        android:text="🔦"
+        android:textSize="22sp"
+        android:textAllCaps="false"
+        android:backgroundTint="#2B3445"
+        android:textColor="#FFFFFF"
+        app:cornerRadius="32dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:elevation="4dp" />
+
+    <!-- Elle SOS butonu: sağ altta, acil durumda tek dokunuşla konum gönderir -->
+    <Button
+        android:id="@+id/sos_butonu"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="20dp"
+        android:text="SOS"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:backgroundTint="#E26A6A"
+        android:textColor="#FFFFFF"
+        app:cornerRadius="32dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:elevation="4dp" />
+
+    <!-- Hareket eden araç ikonu: başta ekranın ortasında büyük görünür,
+         sonra küçülerek sağ üstteki (hareket_ikonu) yerine yerleşir -->
+    <TextView
+        android:id="@+id/hareket_ikonu_buyuk"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="🚗"
+        android:textSize="80sp"
+        android:visibility="gone"
+        android:elevation="6dp" />
+
+</FrameLayout>

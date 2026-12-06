@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0B0F1A"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Yolculuk Geçmişi"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#F4F6FB"
+        android:paddingBottom="10dp" />
+
+    <TextView
+        android:id="@+id/yolculuk_gecmisi_bos_yazisi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Henüz tamamlanmış yolculuk yok"
+        android:textColor="#9FB3C8"
+        android:visibility="gone"
+        android:paddingTop="12dp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/yolculuk_gecmisi_listesi"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</LinearLayout>

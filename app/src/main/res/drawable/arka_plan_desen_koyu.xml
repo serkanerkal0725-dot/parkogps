@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="800dp"
+    android:viewportWidth="400"
+    android:viewportHeight="800">
+
+    <!-- Yol şeridi çizgileri (kesikli) - daha büyük/kalın, net seçilsin diye -->
+    <path
+        android:fillColor="#3A4A66"
+        android:pathData="M60,20 h14 v50 h-14 z M60,100 h14 v50 h-14 z M60,180 h14 v50 h-14 z M60,260 h14 v50 h-14 z M60,340 h14 v50 h-14 z M60,420 h14 v50 h-14 z M60,500 h14 v50 h-14 z M60,580 h14 v50 h-14 z M60,660 h14 v50 h-14 z M60,740 h14 v50 h-14 z" />
+
+    <!-- Büyük, net araba silüetleri (sayısı azaltıldı, boyutu büyütüldü) -->
+    <path
+        android:fillColor="#4D6089"
+        android:pathData="M140,60 h110 v34 h-110 z M154,94 h16 v16 h-16 z M218,94 h16 v16 h-16 z" />
+    <path
+        android:fillColor="#4D6089"
+        android:pathData="M230,220 h110 v34 h-110 z M244,254 h16 v16 h-16 z M308,254 h16 v16 h-16 z" />
+    <path
+        android:fillColor="#4D6089"
+        android:pathData="M80,380 h110 v34 h-110 z M94,414 h16 v16 h-16 z M158,414 h16 v16 h-16 z" />
+    <path
+        android:fillColor="#4D6089"
+        android:pathData="M250,540 h110 v34 h-110 z M264,574 h16 v16 h-16 z M328,574 h16 v16 h-16 z" />
+    <path
+        android:fillColor="#4D6089"
+        android:pathData="M120,680 h110 v34 h-110 z M134,714 h16 v16 h-16 z M198,714 h16 v16 h-16 z" />
+
+    <!-- Büyük, net "P" (park) işaretleri -->
+    <path
+        android:fillColor="#5C76A8"
+        android:pathData="M335,40 h19 v112 h-19 z M335,40 h35 v16 h-35 z M335,72 h35 v16 h-35 z" />
+    <path
+        android:fillColor="#5C76A8"
+        android:pathData="M30,520 h19 v112 h-19 z M30,520 h35 v16 h-35 z M30,552 h35 v16 h-35 z" />
+
+    <!-- Yıldızlar (gece havası) - büyütüldü -->
+    <path
+        android:fillColor="#6B7FA8"
+        android:pathData="M18,100 h7 v7 h-7 z M300,30 h7 v7 h-7 z M360,250 h7 v7 h-7 z M15,400 h7 v7 h-7 z M250,480 h7 v7 h-7 z M40,600 h7 v7 h-7 z M365,650 h7 v7 h-7 z M200,730 h7 v7 h-7 z" />
+</vector>

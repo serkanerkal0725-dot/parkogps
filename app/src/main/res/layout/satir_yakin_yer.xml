@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="14dp"
+    app:cardBackgroundColor="#CC141A26"
+    app:strokeColor="#4D00E5FF"
+    app:strokeWidth="1dp"
+    app:cardElevation="0dp"
+    android:layout_marginBottom="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/yakin_yer_ikon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="26sp"
+            android:layout_marginEnd="10dp" />
+
+        <TextView
+            android:id="@+id/yakin_yer_mesafe"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="#F4F6FB"
+            android:textStyle="bold"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/yakin_yer_yol_tarifi_butonu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Yol Tarifi Al"
+            android:textSize="12sp"
+            android:textAllCaps="false"
+            android:backgroundTint="#7C4DFF"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

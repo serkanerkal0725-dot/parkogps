@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="800dp"
+    android:viewportWidth="400"
+    android:viewportHeight="800">
+
+    <!-- Yol şeridi çizgileri (kesikli) -->
+    <path
+        android:fillColor="#C3CCDA"
+        android:pathData="M60,20 h8 v30 h-8 z M60,70 h8 v30 h-8 z M60,120 h8 v30 h-8 z M60,170 h8 v30 h-8 z M60,220 h8 v30 h-8 z M60,270 h8 v30 h-8 z M60,320 h8 v30 h-8 z M60,370 h8 v30 h-8 z M60,420 h8 v30 h-8 z M60,470 h8 v30 h-8 z M60,520 h8 v30 h-8 z M60,570 h8 v30 h-8 z M60,620 h8 v30 h-8 z M60,670 h8 v30 h-8 z M60,720 h8 v30 h-8 z" />
+
+    <!-- Basit araba siluetleri (gövde + tekerlekler) -->
+    <path
+        android:fillColor="#AEB9CC"
+        android:pathData="M150,55 h70 v18 h-70 z M160,73 h8 v8 h-8 z M202,73 h8 v8 h-8 z" />
+    <path
+        android:fillColor="#AEB9CC"
+        android:pathData="M260,150 h70 v18 h-70 z M270,168 h8 v8 h-8 z M312,168 h8 v8 h-8 z" />
+    <path
+        android:fillColor="#AEB9CC"
+        android:pathData="M90,255 h70 v18 h-70 z M100,273 h8 v8 h-8 z M142,273 h8 v8 h-8 z" />
+    <path
+        android:fillColor="#AEB9CC"
+        android:pathData="M230,360 h70 v18 h-70 z M240,378 h8 v8 h-8 z M282,378 h8 v8 h-8 z" />
+    <path
+        android:fillColor="#AEB9CC"
+        android:pathData="M120,465 h70 v18 h-70 z M130,483 h8 v8 h-8 z M172,483 h8 v8 h-8 z" />
+    <path
+        android:fillColor="#AEB9CC"
+        android:pathData="M270,565 h70 v18 h-70 z M280,583 h8 v8 h-8 z M322,583 h8 v8 h-8 z" />
+    <path
+        android:fillColor="#AEB9CC"
+        android:pathData="M100,670 h70 v18 h-70 z M110,688 h8 v8 h-8 z M152,688 h8 v8 h-8 z" />
+
+    <!-- "P" (park) işaretleri, basitleştirilmiş -->
+    <path
+        android:fillColor="#9FB0CF"
+        android:pathData="M335,40 h12 v70 h-12 z M335,40 h22 v10 h-22 z M335,58 h22 v10 h-22 z" />
+    <path
+        android:fillColor="#9FB0CF"
+        android:pathData="M30,520 h12 v70 h-12 z M30,520 h22 v10 h-22 z M30,538 h22 v10 h-22 z" />
+    <path
+        android:fillColor="#9FB0CF"
+        android:pathData="M330,480 h12 v70 h-12 z M330,480 h22 v10 h-22 z M330,498 h22 v10 h-22 z" />
+</vector>
